@@ -6,6 +6,8 @@ use std::{
 };
 use url::Url;
 
+use crate::collections::Fields;
+
 use crate::defaults::*;
 
 pub(crate) fn prompt(prompt: String, default: String) -> String {
@@ -15,6 +17,14 @@ pub(crate) fn prompt(prompt: String, default: String) -> String {
   let _ = stdin().read_line(&mut response);
   if response.trim().is_empty() { response = default };
   response.trim_end().to_string()
+}
+
+pub fn render(template: &str, fields: &Fields) -> String {
+  let mut prompt: String = template.to_string();
+  for (key,value) in &fields.fields {
+    prompt = prompt.replace(&format!("{{{{{}}}}}",key.to_uppercase()),&value.trim());
+  }
+  prompt
 }
 
 pub(crate) fn build_path(path: &String, prefix: &String) -> String {
@@ -95,4 +105,3 @@ pub(crate) fn bin_name() -> String {
   }
   BUILD_NAME.to_string()
 }
-

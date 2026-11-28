@@ -238,6 +238,7 @@ impl Config {
         config.convert_in = util::prompt(String::from("Incoming location (file or directory) for convert."),config.convert_in);
         config.convert_out = util::prompt(String::from("Outgoing directory for convert."),config.convert_out);
       },
+      _ => {},
     }
     // Build:
     println!("\n");

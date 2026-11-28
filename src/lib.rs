@@ -1,8 +1,10 @@
 pub mod backend;
 pub mod client;
+pub mod collections;
 pub mod config;
 pub mod convert;
 pub mod defaults;
+pub mod help;
 pub mod init;
 pub mod logger;
 pub mod mode;

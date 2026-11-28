@@ -4,6 +4,7 @@ use std::io;
 use crate::client::*;
 use crate::convert::*;
 use crate::config::*;
+use crate::help::*;
 use crate::mode::*;
 use crate::request::*;
 use crate::splash::*;
@@ -16,9 +17,7 @@ use crate::logger;
 
 pub fn run() {
   logger::init();
-  if io::stdout().is_terminal() {
-    println!("{}",splash());
-  } else {
+  if !io::stdout().is_terminal() {
     log::info!("{}",raw_splash());
   }
   log::info!("{}",version());
@@ -27,6 +26,10 @@ pub fn run() {
   log::debug!("Config: {:?}",config);
   match mode {
     Mode::Server=> {
+      if io::stdout().is_terminal() {
+        println!("{}",splash());
+        println!("{}",version());
+      }
       log::debug!("Running in Server mode.");
       match Server::new(&config) {
         Some(server) => {
@@ -36,6 +39,10 @@ pub fn run() {
       }
     },
     Mode::Proxy => {
+      if io::stdout().is_terminal() {
+        println!("{}",splash());
+        println!("{}",version());
+      }
       log::debug!("Running in Proxy mode.");
       match Server::new(&config) {
         Some(server) => {
@@ -45,6 +52,10 @@ pub fn run() {
       }
     },
     Mode::Convert => {
+      if io::stdout().is_terminal() {
+        println!("{}",splash());
+        println!("{}",version());
+      }
       log::debug!("Running in Convert mode.");
       let convert: Convert = Convert::new(&config);
       match convert.run() {
@@ -52,7 +63,19 @@ pub fn run() {
         Err(err) => log::error!("Conversion of {} into {} failed: {}",config.convert_in,config.convert_out,err),
       }
     },
+    Mode::Help => {
+      //let help: Help = Help::new(&config);
+      let help: Help = Help::new();
+      println!("{}",help);
+    },
+    Mode::Version => {
+      println!("{}",version());
+    },
     _ => {
+      if io::stdout().is_terminal() {
+        println!("{}",splash());
+        println!("{}",version());
+      }
       log::debug!("Running in Client mode.");
       match Client::new(&config) {
         Some(client) => {

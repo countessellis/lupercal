@@ -19,6 +19,10 @@ All modes can be ran from the lupercal binary, which defaults to client if no mo
 
 ```
 lupercal --mode [server|client|proxy|convert] [options] [url]
+
+  --help | -h                          Display this help message
+  --version | -V                       Display version
+
 ```
 
 Use the options below depending on which mode Lupercal is ran as:

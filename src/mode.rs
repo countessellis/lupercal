@@ -10,6 +10,8 @@ pub(crate) enum Mode {
   Client,
   Proxy,
   Convert,
+  Help,
+  Version,
 }
 
 impl Default for Mode {
@@ -19,6 +21,7 @@ impl Default for Mode {
     let mode: &str = if let Some(index) = bin_name.find("-") { &bin_name[index+1..] } else { "client" };
     match mode {
       "server"  => Mode::Server,
+      "client"  => Mode::Client,
       "proxy"   => Mode::Proxy,
       "convert" => Mode::Convert,
       _         => Mode::Client,
@@ -31,9 +34,12 @@ impl FromStr for Mode {
   fn from_str(s: &str) -> Result<Self, Self::Err> {
     match s {
       "server"  => Ok(Mode::Server),
+      "client"  => Ok(Mode::Client),
       "proxy"   => Ok(Mode::Proxy),
       "convert" => Ok(Mode::Convert),
-      _         => Ok(Default::default()),
+      "help"    => Ok(Mode::Help),
+      "version" => Ok(Mode::Version),
+      _         => Ok(Mode::Client),
     }
   }
 }
@@ -45,6 +51,8 @@ impl fmt::Display for Mode {
       Mode::Client  => "client",
       Mode::Proxy   => "proxy",
       Mode::Convert => "convert",
+      Mode::Help    => "help",
+      Mode::Version => "version",
     };
     write!(f, "{}",mode)
   }
@@ -63,6 +71,8 @@ impl Mode {
           },
           None        => {},
         },
+        "--help"|"-h"    => return Mode::Help,
+        "--version"|"-V" => return Mode::Version,
         _ => {},
       }
     }
