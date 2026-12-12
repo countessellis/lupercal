@@ -6,7 +6,7 @@ use std::{
 };
 use url::Url;
 
-use crate::collections::Fields;
+use ellis_std::collections::Fields;
 
 use crate::defaults::*;
 

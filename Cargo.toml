@@ -54,6 +54,7 @@ tracing-subscriber = { version = "0.3", features = ["time"] }
 tui-logger = { version = "0.18", features = ["tracing", "tracing-subscriber", "tracing-support"] }
 url = "2.5"
 walkdir = "2.5"
+ellis-std = { git = "https://github.com/countessellis/ellis-std", branch = "prime" }
 
 [build-dependencies]
 chrono = "0.4"

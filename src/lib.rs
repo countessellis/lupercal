@@ -1,6 +1,5 @@
 pub mod backend;
 pub mod client;
-pub mod collections;
 pub mod config;
 pub mod convert;
 pub mod defaults;

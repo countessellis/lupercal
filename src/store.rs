@@ -9,7 +9,6 @@ use openssl::{
 };
 use rpassword::prompt_password;
 use std::{
-  collections::HashMap,
   env::{args,Args},
   fmt,
   fs,
@@ -17,6 +16,8 @@ use std::{
   io::Write,
   path::Path,
 };
+
+use ellis_std::collections::HashMap;
 
 use crate::config::*;
 use crate::defaults::*;
