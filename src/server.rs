@@ -3,7 +3,13 @@ use openssl::{
   pkey::PKey,
   ssl::{NameType,SslAcceptor,SslMethod,SslVerifyMode},
 };
-use std::{net::TcpListener,thread,io::ErrorKind,io::Write};
+use std::{
+  thread,
+  io::ErrorKind,
+  io::Write,
+};
+
+use ellis_std::net::TcpListener;
 
 use crate::backend::*;
 use crate::config::*;

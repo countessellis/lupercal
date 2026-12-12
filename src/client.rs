@@ -12,11 +12,18 @@ use ratatui::{
   style::{Style,Modifier},
   widgets::*,
 };
-use std::{fs,io::ErrorKind,io::Write,net::TcpStream,thread,time::Duration};
+use std::{
+  fs,
+  io::{ErrorKind,Write}
+  thread,
+  time::Duration,
+};
 use strip_prefix_suffix_sane::StripPrefixSuffixSane;
 use textwrap::wrap;
 use tui_logger::{TuiLoggerWidget,TuiWidgetState};
 use url::Url;
+
+use ellis_std::net::TcpStream;
 
 use crate::config::*;
 use crate::defaults::*;
